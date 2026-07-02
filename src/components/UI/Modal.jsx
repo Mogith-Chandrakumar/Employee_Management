@@ -33,14 +33,14 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-brand-dark/60 backdrop-blur-sm animate-in fade-in duration-200"
+        className="absolute inset-0 bg-brand-dark/60 backdrop-blur-sm animate-fade-in"
         onClick={onClose}
       />
 
       {/* Card */}
       <div
         className={`${sizeClasses[size]} w-full relative bg-white rounded-2xl shadow-2xl
-          animate-in slide-in-from-bottom-4 fade-in duration-300 ease-out
+          animate-modal-in
           border border-gray-100`}
       >
         {/* Header */}

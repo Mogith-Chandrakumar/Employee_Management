@@ -90,17 +90,13 @@ export function ToastProvider({ children }) {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  const toast = useCallback(
-    {
-      success: (message) => addToast(message, 'success'),
-      error: (message) => addToast(message, 'error'),
-      info: (message) => addToast(message, 'info'),
-    },
-    [addToast]
-  );
-
-  // Attach raw addToast for flexibility
-  toast.show = addToast;
+  // Build stable toast API object
+  const toast = React.useMemo(() => ({
+    success: (message) => addToast(message, 'success'),
+    error: (message) => addToast(message, 'error'),
+    info: (message) => addToast(message, 'info'),
+    show: addToast,
+  }), [addToast]);
 
   return (
     <ToastContext.Provider value={toast}>

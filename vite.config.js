@@ -5,12 +5,10 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
-        changeOrigin: true,
-      },
-    },
+  // No base needed for Vercel (defaults to '/')
+  // SPA routing is handled by vercel.json rewrites
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
   },
 })
